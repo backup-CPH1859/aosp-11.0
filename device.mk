@@ -1,6 +1,5 @@
 #
 # Copyright 2020 The Android Open Source Project
-# Copyright (C) 2020 The LineageOS Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -30,10 +29,15 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service.CPH1859
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
-ifneq ($(findstring lineage, $(TARGET_PRODUCT)),)
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
-endif
+DEVICE_PACKAGE_OVERLAYS += \
+    $(LOCAL_PATH)/overlay \
+    $(LOCAL_PATH)/overlay-aosp
+
+# Kernel
+LOCAL_KERNEL := $(LOCAL_PATH)/prebuilt/kernel
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_KERNEL):kernel
 
 # Keyboard layout
 PRODUCT_COPY_FILES += \
@@ -48,12 +52,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.secure_lock_screen.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/android.software.secure_lock_screen.xml \
     $(LOCAL_PATH)/permissions/privapp-permissions-mediatek.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-mediatek.xml \
-    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/handheld_core_hardware.xml \
-    $(LOCAL_PATH)/permissions/privapp-permissions-oprecorder.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-oprecorder.xml \
-
-# OPScreenRecorder
- PRODUCT_PACKAGES += \
-     OPScreenRecorder
+    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/handheld_core_hardware.xml 
 
 # Misc
 PRODUCT_COPY_FILES += \
@@ -65,8 +64,7 @@ PRODUCT_PACKAGES += \
     fstab.mt6771 \
     init.target.rc \
     init.recovery.mt6771.rc \
-    init.recovery.usb.rc \
-    set_zram.sh
+    init.recovery.usb.rc 
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -93,10 +91,6 @@ PRODUCT_PACKAGES += \
     libwifi-hal \
     wpa_supplicant \
     wpa_supplicant.conf
-
-# Trust
-PRODUCT_PACKAGES += \
-    lineage.trust@1.0-service
 
 # KPOC
 PRODUCT_PACKAGES += \
