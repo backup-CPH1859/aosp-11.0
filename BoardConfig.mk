@@ -134,3 +134,4 @@ TARGET_LD_SHIM_LIBS := /system/lib/libshowlogo.so|libshim_showlogo.so
 
 # Vndk
 BOARD_VNDK_VERSION := current
+
