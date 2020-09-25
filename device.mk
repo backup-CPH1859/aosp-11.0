@@ -59,8 +59,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     fstab.mt6771 \
     init.target.rc \
-    init.recovery.mt6771.rc \
-    init.recovery.usb.rc 
+    init.recovery.mt6771.rc 
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -99,4 +98,3 @@ PRODUCT_COPY_FILES += \
 
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/oppo/CPH1859/CPH1859-vendor.mk)
-
