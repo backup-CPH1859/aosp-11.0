@@ -95,3 +95,5 @@ debug.egl.profiler=1
 debug.egl.hw=1
 debug.composition.type=gpu 
 
+# Charger
+ro.charger.enable_suspend=true
