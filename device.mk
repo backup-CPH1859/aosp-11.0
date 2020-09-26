@@ -69,8 +69,8 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.1-service.widevine
 
 # Camera
-PRODUCT_PACKAGES += \
-    Snap
+#PRODUCT_PACKAGES += \
+#    Snap
 
 # HIDL
 PRODUCT_PACKAGES += \
